@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/profile";
 
@@ -17,6 +18,10 @@ const links = [
 /** Floating pill navigation with a pop-down menu and a scroll-progress line. */
 export function Nav() {
   const [open, setOpen] = useState(false);
+  // Home and projects link the latest AI resume; company pages keep their earlier resume.
+  const pathname = usePathname() ?? "/";
+  const mainPage = pathname === "/" || pathname.startsWith("/projects");
+  const resumeHref = mainPage ? site.resume : site.companyResume;
   const progressRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -91,7 +96,7 @@ export function Nav() {
             </Link>
           ))}
           <a
-            href={site.resume}
+            href={resumeHref}
             target="_blank"
             rel="noopener"
             tabIndex={open ? 0 : -1}

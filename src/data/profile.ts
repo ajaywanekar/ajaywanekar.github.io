@@ -13,7 +13,9 @@ export const site = {
   since: "/Building since 2023",
   location: "Hyderabad, India",
   email: "gs25mtech14301@iith.ac.in",
-  resume: "/ajay-wanekar-resume.pdf",
+  // Main profile (home, projects): latest AI resume. Company pages keep their own earlier resume.
+  resume: "/ajay-wanekar-resume-ai.pdf",
+  companyResume: "/ajay-wanekar-resume.pdf",
   photo: "/ajay-wanekar.jpg",
   // Empty links are hidden on the site.
   github: "https://github.com/ajaywanekar",

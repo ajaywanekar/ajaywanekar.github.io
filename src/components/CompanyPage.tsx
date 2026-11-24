@@ -52,7 +52,7 @@ export function CompanyPage({ company: c }: { company: Company }) {
                 Email me <span aria-hidden="true" className="text-accent">↗</span>
               </a>
               <a
-                href={c.resume ?? site.resume}
+                href={c.resume ?? site.companyResume}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm text-muted transition hover:border-white/30 hover:text-fg"
