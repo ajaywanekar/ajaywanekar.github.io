@@ -187,6 +187,54 @@ export const projects: Project[] = [
     areas: ["science"],
     planet: { from: "#ffd59a", to: "#a1461f" },
   },
+  {
+    id: "battery-health",
+    title: "Lithium-Ion Battery Health and Remaining Life",
+    subtitle: "Energy storage · ML for Science",
+    context: "Open project · NASA battery ageing data",
+    metric: { value: "3.1%", label: "SOH error on unseen cells" },
+    problem:
+      "Battery storage systems and EVs need to know how healthy each cell is and how many cycles it has left, using only signals a battery management system sees in normal use.",
+    approach: [
+      "Health features from partial voltage, temperature and charging signals, never the full-discharge capacity (that would leak the answer)",
+      "Compared Linear Regression, Random Forest, XGBoost and Gaussian Process Regression, always tested on a battery the model never saw",
+      "Remaining life to 70% health from predicted SOH and the training cells' fade rate",
+      "Gaussian Process uncertainty band calibrated without touching the test cell",
+    ],
+    result:
+      "XGBoost reached 3.1% SOH error (R² 0.86) across 4 cells and 636 cycles; remaining life within 20.5 cycles on average. The 95% band covers 92% of cycles but is wide, because only four cells are available.",
+    tech: ["Python", "XGBoost", "Gaussian Processes", "scikit-learn", "Plotly", "Battery analytics"],
+    areas: ["science"],
+    planet: { from: "#a8f0c6", to: "#1f6b4a" },
+    links: [
+      { label: "Live dashboard", href: "https://ajaywanekar.github.io/battery-health-ml/results/dashboard.html" },
+      { label: "Code (GitHub)", href: "https://github.com/ajaywanekar/battery-health-ml" },
+    ],
+  },
+  {
+    id: "wind-turbine",
+    title: "Wind Turbine Performance and Energy Loss",
+    subtitle: "Wind energy · SCADA analytics",
+    context: "Open project · 3.6 MW turbine, one year of SCADA data",
+    metric: { value: "806 MWh", label: "lost energy found" },
+    problem:
+      "A wind turbine loses energy to stops, underperformance and curtailment, and the operator needs to know where and how much from its 10-minute SCADA data.",
+    approach: [
+      "Learned the turbine's real power curve with the IEC-style method of bins, with robust outlier removal",
+      "XGBoost expected-power model on wind speed and direction, trained Jan–Sep and tested Oct–Dec",
+      "Labelled every record as normal, underperforming, stopped or curtailed",
+      "Estimated lost energy per category and month, plus capacity factor and availability",
+    ],
+    result:
+      "806 MWh lost in a year (461 MWh from stops); capacity factor 34.9%, availability 94.3%. The expected-power model cut error to 119 kW vs 196 kW for the manufacturer curve.",
+    tech: ["Python", "XGBoost", "Pandas", "Plotly", "SCADA", "Power curves"],
+    areas: ["science"],
+    planet: { from: "#c7e8ff", to: "#2a5d8a", ring: "#8cc8ff" },
+    links: [
+      { label: "Live dashboard", href: "https://ajaywanekar.github.io/wind-turbine-performance/results/dashboard.html" },
+      { label: "Code (GitHub)", href: "https://github.com/ajaywanekar/wind-turbine-performance" },
+    ],
+  },
 ];
 
 export type Publication = {
