@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { achievements, beyond, experience, now, projects, publications, site, type Project } from "@/data/profile";
+import { achievements, beyond, experience, hackathonGroup, japaneseCertPhoto, now, projects, publications, site, type Project } from "@/data/profile";
 import { MailIcon } from "../icons";
 import { CertNote } from "../JapanPhotos";
 import { ScrambleText } from "../ScrambleText";
@@ -220,6 +220,15 @@ export function Now() {
 // Five photos: two large on top, three below.
 const gridCols: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-6" };
 
+type HomePhoto = { src: string; alt: string; caption: string; contain?: boolean };
+type HomeGroup = { label: string; title: string; photos: HomePhoto[]; wide?: boolean };
+
+// Home page only: the hackathon group first, and the Japanese certificate added to "Learning Japan".
+const homeGroups: HomeGroup[] = [
+  hackathonGroup,
+  ...beyond.groups.map((g) => (g.title === "Learning Japan" ? { ...g, photos: [...g.photos, japaneseCertPhoto] } : g)),
+];
+
 export function Beyond() {
   return (
     <section id="beyond" className={section}>
@@ -231,19 +240,24 @@ export function Beyond() {
           aside={<p className="max-w-xs text-sm leading-relaxed text-muted">{beyond.statement}</p>}
         />
         <div className="space-y-16">
-          {beyond.groups.map((g) => (
+          {homeGroups.map((g) => (
             <div key={g.title}>
               <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-accent">{g.label}</p>
               <h3 className="mt-2 mb-6 font-serif text-3xl leading-tight sm:text-4xl">{g.title}</h3>
               {g.title === "Learning Japan" && <CertNote className="-mt-3 mb-6" />}
-              <div className={`grid gap-4 sm:grid-cols-2 ${gridCols[g.photos.length] ?? "lg:grid-cols-3"}`}>
+              <div className={`grid gap-4 sm:grid-cols-2 ${g.wide ? "lg:grid-cols-2" : (gridCols[g.photos.length] ?? "lg:grid-cols-3")}`}>
                 {g.photos.map((ph, i) => (
                   <figure
                     key={ph.src}
                     className={`overflow-hidden rounded-2xl border border-line bg-glass backdrop-blur-sm ${g.photos.length === 5 ? (i < 2 ? "lg:col-span-3" : "lg:col-span-2") : ""}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ph.src} alt={ph.alt} loading="lazy" className="aspect-square w-full object-cover" />
+                    <img
+                      src={ph.src}
+                      alt={ph.alt}
+                      loading="lazy"
+                      className={`${g.wide ? "aspect-[3/2]" : "aspect-square"} w-full ${ph.contain ? "bg-white/5 object-contain p-4" : "object-cover"}`}
+                    />
                     <figcaption className="p-4 text-sm leading-relaxed text-muted">{ph.caption}</figcaption>
                   </figure>
                 ))}

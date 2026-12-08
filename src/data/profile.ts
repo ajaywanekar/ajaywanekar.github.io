@@ -273,6 +273,10 @@ export const publications: Publication[] = [
 // `kind` is the small label on the card (defaults to "Hackathon").
 export const achievements: { title: string; event: string; url?: string; urlLabel?: string; kind?: string }[] = [
   {
+    title: "Finalist",
+    event: "Build Your Bharat Hackathon 2026, Next Bharat Ventures (Suzuki Innovation Center)",
+  },
+  {
     title: "Top 10, All India",
     event: "Meta × Pragati AI Hackathon",
     url: "https://www.facebook.com/photo/?fbid=773214201874755",
@@ -330,6 +334,26 @@ export const now = {
 export const japaneseCert = {
   text: "Certified: Learn to Read and Write in Japanese, From Zero to Hero (Udemy, November 2026).",
   url: "https://ude.my/UC-4fef3161-6be4-4fba-8272-64a692969c69",
+};
+
+// Home-page-only additions to "Beyond the lab" (not used on the company pages).
+export const japaneseCertPhoto = {
+  src: "/life/japanese-certificate.jpg",
+  alt: "Udemy certificate of completion: Learn to Read and Write in Japanese, From Zero to Hero",
+  caption: "Certified: Learn to Read and Write in Japanese, From Zero to Hero (Udemy, November 2026).",
+  contain: true,
+};
+
+export const hackathonGroup = {
+  label: "Hackathon",
+  title: "Build Your Bharat 2026, finalist",
+  wide: true,
+  photos: [
+    { src: "/life/byb-pitch.jpg", alt: "Pitching LightSpeakAI to the jury at the Build Your Bharat Hackathon", caption: "Pitching LightSpeakAI to the jury in the finals." },
+    { src: "/life/byb-team.jpg", alt: "Team LightSpeakAI at the Build Your Bharat Hackathon", caption: "Team LightSpeakAI at Suzuki Innovation Center." },
+    { src: "/life/byb-cohort.jpg", alt: "Group photo of the Build Your Bharat Hackathon cohort", caption: "The Build Your Bharat 2026 cohort, Next Bharat Ventures." },
+    { src: "/life/byb-certificate.jpg", alt: "Build Your Bharat Hackathon certificate for Team LightSpeakAI", caption: "Certificate from Next Bharat Ventures, Team LightSpeakAI.", contain: true },
+  ],
 };
 
 export const beyond = {
