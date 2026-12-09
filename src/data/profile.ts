@@ -271,10 +271,11 @@ export const publications: Publication[] = [
 ];
 
 // `kind` is the small label on the card (defaults to "Hackathon").
-export const achievements: { title: string; event: string; url?: string; urlLabel?: string; kind?: string }[] = [
+export const achievements: { title: string; event: string; url?: string; urlLabel?: string; kind?: string; anchor?: string }[] = [
   {
     title: "Finalist",
     event: "Build Your Bharat Hackathon 2026, Next Bharat Ventures (Suzuki Innovation Center)",
+    anchor: "#build-your-bharat",
   },
   {
     title: "Top 10, All India",
@@ -345,6 +346,7 @@ export const japaneseCertPhoto = {
 };
 
 export const hackathonGroup = {
+  id: "build-your-bharat",
   label: "Hackathon",
   title: "Build Your Bharat 2026, finalist",
   wide: true,

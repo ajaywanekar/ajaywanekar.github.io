@@ -159,7 +159,12 @@ export function Recognition() {
             </article>
           ))}
           {achievements.map((a) => (
-            <article key={a.event} className="flex flex-col rounded-2xl border border-line bg-glass p-6 backdrop-blur-sm">
+            <article
+              key={a.event}
+              className={`relative flex flex-col rounded-2xl border border-line bg-glass p-6 backdrop-blur-sm ${
+                a.anchor ? "group transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-accent/[0.06]" : ""
+              }`}
+            >
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">{a.kind ?? "Hackathon"}</p>
               <h3 className="mt-4 font-serif text-4xl leading-none">{a.title}</h3>
               <p className="mt-3 text-sm text-muted">{a.event}</p>
@@ -171,6 +176,14 @@ export function Recognition() {
                   className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-accent transition hover:border-accent hover:bg-accent/20"
                 >
                   {a.urlLabel ?? "View"} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {a.anchor && (
+                <a
+                  href={a.anchor}
+                  className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-accent transition after:absolute after:inset-0 after:rounded-2xl group-hover:border-accent group-hover:bg-accent/20"
+                >
+                  See the photos <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
                 </a>
               )}
               <Sparkle className="sparkle mt-auto size-6 self-end pt-8" />
@@ -221,7 +234,7 @@ export function Now() {
 const gridCols: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-6" };
 
 type HomePhoto = { src: string; alt: string; caption: string; contain?: boolean };
-type HomeGroup = { label: string; title: string; photos: HomePhoto[]; wide?: boolean };
+type HomeGroup = { id?: string; label: string; title: string; photos: HomePhoto[]; wide?: boolean };
 
 // Home page only: the hackathon group first, and the Japanese certificate added to "Learning Japan".
 const homeGroups: HomeGroup[] = [
@@ -241,7 +254,7 @@ export function Beyond() {
         />
         <div className="space-y-16">
           {homeGroups.map((g) => (
-            <div key={g.title}>
+            <div key={g.title} id={g.id} className="scroll-mt-28">
               <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-accent">{g.label}</p>
               <h3 className="mt-2 mb-6 font-serif text-3xl leading-tight sm:text-4xl">{g.title}</h3>
               {g.title === "Learning Japan" && <CertNote className="-mt-3 mb-6" />}
