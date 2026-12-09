@@ -111,7 +111,7 @@ export const projects: Project[] = [
     id: "conversational-ai",
     title: "Multi-Channel Conversational AI Platform",
     subtitle: "LLMs · Hybrid RAG · Voice",
-    metric: { value: "+18%", label: "answer relevance" },
+    metric: { value: "4", label: "channels, one platform" },
     problem:
       "Customer-care conversations are split across voice, chat and email, and each channel needs fast, accurate, multilingual answers grounded in customer data.",
     approach: [
@@ -120,7 +120,7 @@ export const projects: Project[] = [
       "Hybrid RAG (semantic + keyword retrieval) with LLM-based intent classification",
     ],
     result:
-      "Low-latency customer-care interactions across channels, with an 18% improvement in answer relevance on customer data.",
+      "Low-latency customer-care interactions across channels, with answers grounded in each business's own data.",
     tech: ["LLMs", "Hybrid RAG", "Semantic search", "STT / TTS", "Intent classification", "Python"],
     areas: ["llm"],
     planet: { from: "#e3a8ff", to: "#5b2a9e", ring: "#d07cff" },

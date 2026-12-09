@@ -1,21 +1,52 @@
 import { ScrambleText } from "../ScrambleText";
 import { SectionHeading } from "../space";
+import { Capabilities, Journey, Pipeline, Stats } from "./BuildProgramInteractive";
 
 const container = "mx-auto max-w-6xl px-4 sm:px-8";
 
 const channels = [
-  { label: "Phone calls", note: "Voice, in real time" },
-  { label: "Email", note: "Threads and attachments" },
-  { label: "Social media", note: "WhatsApp and messaging" },
-  { label: "Website chatbot", note: "Instant chat" },
+  {
+    label: "Phone calls",
+    note: "Voice, in real time",
+    input: "speech-to-text, noise filtered",
+    example: "“Hi, my order hasn’t arrived yet. Can you check where it is?”",
+    intent: "order status",
+    retrieval: "order record + delivery policy",
+    reply: "Spoken answer on the same call (text-to-speech)",
+  },
+  {
+    label: "Email",
+    note: "Threads and attachments",
+    input: "thread + attachment parsed",
+    example: "“Please update the billing address on my last invoice (attached).”",
+    intent: "billing update",
+    retrieval: "billing FAQ + account record",
+    reply: "Reply on the same email thread",
+  },
+  {
+    label: "Social media",
+    note: "WhatsApp and messaging",
+    input: "WhatsApp message",
+    example: "“Do you deliver to Pune this weekend?”",
+    intent: "delivery availability",
+    retrieval: "delivery zones + schedule",
+    reply: "Reply in the same WhatsApp chat",
+  },
+  {
+    label: "Website chatbot",
+    note: "Instant chat",
+    input: "website chat",
+    example: "“Which plan is right for a small team?”",
+    intent: "plan recommendation",
+    retrieval: "pricing pages + plan docs",
+    reply: "Instant answer in the chat widget",
+  },
 ];
 
 const flow = ["Understands the query", "Finds the answer in context", "Replies on the same channel"];
 
 const stats = [
   { value: "4", label: "channels synced on one platform" },
-  { value: "5", label: "people in the team I led" },
-  { value: "+18%", label: "answer relevance from hybrid retrieval" },
 ];
 
 const leadership = [
@@ -27,7 +58,7 @@ const leadership = [
   {
     trait: "Leadership",
     claim: "I lead people, not just tasks.",
-    proof: "Brought together a team of five, gave each person a clear workstream they owned, and kept everyone moving toward one prototype.",
+    proof: "Brought together a team, gave each person a clear workstream they owned, and kept everyone moving toward one prototype.",
   },
   {
     trait: "Teamwork",
@@ -55,18 +86,22 @@ const capabilities = [
   {
     title: "Every channel, one conversation",
     body: "Calls, emails, social messages and chat land on one platform and stay in sync, so a customer never has to repeat themselves when they switch channel.",
+    tags: ["Omnichannel sync", "Shared conversation history"],
   },
   {
     title: "Understands like a human representative",
     body: "LLM-based intent classification reads what the customer actually wants, keeps the history of the conversation, and resolves the query in context instead of matching keywords.",
+    tags: ["LLM intent classification", "Context memory"],
   },
   {
     title: "Hears clearly on a real phone line",
     body: "Compared various speech-to-text and text-to-speech models, with noise filtering so callers are understood on busy streets and weak lines, and replies sound natural.",
+    tags: ["STT", "TTS", "Noise filtering", "Model benchmarking"],
   },
   {
     title: "Answers grounded in the business",
-    body: "A hybrid retrieval pipeline (semantic + keyword) answers from each business's own knowledge, improving answer relevance by 18%. Built multi-tenant, so each business's data stays separate.",
+    body: "A hybrid retrieval pipeline (semantic + keyword) answers from each business's own knowledge. Built multi-tenant, so each business's data stays separate.",
+    tags: ["Hybrid RAG", "Semantic + keyword", "Multi-tenant"],
   },
 ];
 
@@ -84,7 +119,7 @@ const journey = [
   {
     step: "03",
     title: "Build",
-    body: "Led a team of 5 through the streams in parallel, comparing language and speech models on quality, speed and cost before choosing.",
+    body: "Led the team through the streams in parallel, comparing language and speech models on quality, speed and cost before choosing.",
   },
   {
     step: "04",
@@ -103,83 +138,27 @@ export function BuildProgram() {
           eyebrow="IIT Hyderabad Build Program"
           title={<ScrambleText text="Idea to prototype" />}
           aside={
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-faint">Team lead · team of 5</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-faint">Team lead</p>
           }
         />
 
         <p className="max-w-4xl font-serif text-3xl leading-[1.15] sm:text-5xl">
-          I led a team of five to build a <span className="text-accent">multi-channel conversational AI platform</span>{" "}
+          I led a team to build a <span className="text-accent">multi-channel conversational AI platform</span>{" "}
           that talks with customers like a human representative, on whatever channel they choose.
         </p>
 
-        {/* Channels flow into one platform, then into a resolved answer. */}
-        <div className="mt-16 grid items-center gap-6 lg:grid-cols-[1fr_auto_1.1fr_auto_1fr]">
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {channels.map((c) => (
-              <li key={c.label} className="rounded-2xl border border-line bg-glass px-5 py-4 backdrop-blur-sm">
-                <p className="text-fg">{c.label}</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{c.note}</p>
-              </li>
-            ))}
-          </ul>
-
-          <Arrow />
-
-          <div className="relative overflow-hidden rounded-3xl border border-accent/40 bg-glass p-8 text-center backdrop-blur-sm">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-60"
-              style={{ background: "radial-gradient(circle at 50% 0%, rgb(122 167 255 / 0.22), transparent 70%)" }}
-            />
-            <p className="relative font-mono text-[10px] uppercase tracking-[0.25em] text-accent">One platform</p>
-            <p className="relative mt-3 font-serif text-3xl leading-tight sm:text-4xl">Every conversation, in sync</p>
-            <p className="relative mt-3 text-sm leading-relaxed text-muted">
-              Speech models, language models and the business&apos;s own knowledge, working together on every message.
-            </p>
-          </div>
-
-          <Arrow />
-
-          <ol className="grid gap-3">
-            {flow.map((f, i) => (
-              <li key={f} className="flex items-center gap-4 rounded-2xl border border-line px-5 py-4">
-                <span className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-fg">{f}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {/* Channels flow into one platform, then into a resolved answer (interactive). */}
+        <Pipeline channels={channels} flow={flow} />
 
         {/* Headline numbers */}
-        <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-space p-6 sm:p-8">
-              <dt className="font-serif text-5xl leading-none sm:text-6xl">{s.value}</dt>
-              <dd className="mt-3 text-sm leading-snug text-muted">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
+        <Stats stats={stats} />
 
         {/* What the platform does */}
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {capabilities.map((c) => (
-            <article key={c.title} className="rounded-3xl border border-line bg-glass p-7 backdrop-blur-sm sm:p-8">
-              <h3 className="font-serif text-3xl leading-tight">{c.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{c.body}</p>
-            </article>
-          ))}
-        </div>
+        <Capabilities items={capabilities} />
 
         {/* How it was built */}
         <p className="mt-20 font-mono text-[11px] uppercase tracking-[0.28em] text-accent">How I led it</p>
-        <ol className="mt-6 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
-          {journey.map((j) => (
-            <li key={j.step} className="bg-space p-6 sm:p-7">
-              <p className="font-mono text-[11px] text-faint">{j.step}</p>
-              <h4 className="mt-2 font-serif text-3xl">{j.title}</h4>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{j.body}</p>
-            </li>
-          ))}
-        </ol>
+        <Journey steps={journey} />
 
         {/* The kind of person who leads this: short claims, each backed by what happened. */}
         <div className="relative mt-16 overflow-hidden rounded-3xl border border-line bg-glass p-6 backdrop-blur-sm sm:p-8">
@@ -210,14 +189,5 @@ export function BuildProgram() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Arrow() {
-  return (
-    <div aria-hidden className="flex justify-center text-faint">
-      <span className="text-2xl lg:hidden">↓</span>
-      <span className="hidden text-2xl lg:inline">→</span>
-    </div>
   );
 }
