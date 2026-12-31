@@ -13,9 +13,8 @@ export const site = {
   since: "/Building since 2023",
   location: "Hyderabad, India",
   email: "gs25mtech14301@iith.ac.in",
-  // Main profile (home, projects): latest AI resume. Company pages keep their own earlier resume.
-  resume: "/ajay-wanekar-resume-ai.pdf",
-  companyResume: "/ajay-wanekar-resume.pdf",
+  // Change the date after ?v= whenever the PDF changes, so browsers do not show a saved old copy.
+  resume: "/ajay-wanekar-resume-ai.pdf?v=2026-12-31",
   photo: "/ajay-wanekar.jpg",
   // Empty links are hidden on the site.
   github: "https://github.com/ajaywanekar",
@@ -331,7 +330,7 @@ export const now = {
 
 // "Beyond the lab": personal photos shown last on the home page, after all professional sections.
 // Photos live in public/life (cropped, resized, metadata stripped).
-// Japanese certificate, shown with the "Learning Japan" photos on the home page and company pages.
+// Japanese certificate, shown with the "Learning Japan" photos on the home page.
 export const japaneseCert = {
   text: "Certified: Learn to Read and Write in Japanese, From Zero to Hero (Udemy, November 2026).",
   url: "https://ude.my/UC-4fef3161-6be4-4fba-8272-64a692969c69",

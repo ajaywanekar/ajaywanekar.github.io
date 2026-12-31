@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { achievements, beyond, experience, hackathonGroup, japaneseCertPhoto, now, projects, publications, site, type Project } from "@/data/profile";
 import { MailIcon } from "../icons";
-import { CertNote } from "../JapanPhotos";
+import { CertNote } from "../CertNote";
 import { ScrambleText } from "../ScrambleText";
 import { Planet, SectionHeading, Sparkle } from "../space";
 import { Areas } from "./Areas";

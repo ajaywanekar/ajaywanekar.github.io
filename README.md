@@ -13,7 +13,7 @@ All text lives in [`src/data/profile.ts`](src/data/profile.ts): headline details
 
 - Empty `github` / `linkedin` values are hidden on the site.
 - Photo: `public/ajay-wanekar.jpg` (a 4:5 crop of `../Photo_gs25mtech14301.jpeg`).
-- Resume served by the "Resume" buttons: `public/ajay-wanekar-resume.pdf` (see [Resume](#resume) below).
+- Resume served by the "Resume" buttons: `public/ajay-wanekar-resume-ai.pdf` (see [Resume](#resume) below). When it changes, also change the date after `?v=` in `site.resume`, otherwise browsers can show a saved old copy. `public/ajay-wanekar-resume.pdf` is the same file, kept so that older links still work.
 
 ## Running locally
 
@@ -83,7 +83,7 @@ for *box, word, _, _, _ in page.get_text("words"):
     if re.fullmatch(r"\+?\d{10,13}", word):
         page.add_redact_annot(fitz.Rect(box), fill=(1, 1, 1))
 page.apply_redactions()
-doc.save("public/ajay-wanekar-resume.pdf", garbage=4, deflate=True)
+doc.save("public/ajay-wanekar-resume-ai.pdf", garbage=4, deflate=True)
 ```
 
 Afterwards, open the result and confirm the number is gone before publishing.
