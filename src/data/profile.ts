@@ -14,7 +14,7 @@ export const site = {
   location: "Hyderabad, India",
   email: "gs25mtech14301@iith.ac.in",
   // Change the date after ?v= whenever the PDF changes, so browsers do not show a saved old copy.
-  resume: "/ajay-wanekar-resume-ai.pdf?v=2026-12-31",
+  resume: "/ajay-wanekar-resume-ai.pdf?v=2027-01-02",
   photo: "/ajay-wanekar.jpg",
   // Empty links are hidden on the site.
   github: "https://github.com/ajaywanekar",
